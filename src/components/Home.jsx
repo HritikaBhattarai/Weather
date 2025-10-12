@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";//
 import { fetchWeather } from "../features/weather/weatherSlice";
 import { API_URL, API_KEY } from "../cofig";
-// icons
+
 import searchIcon from "../assets/search.png";
 import clearIcon from "../assets/clear.png";
 import cloudsIcon from "../assets/clouds.png";
@@ -15,16 +15,17 @@ import windIcon from "../assets/wind.png";
 
 function Home() {
   const [city, setCity] = useState("");
-  const dispatch = useDispatch();
+  const dispatch = useDispatch();//dispatch function to dispatch actions to the Redux store
+  //useSelector hook to access the weather state from the Redux store
   const { data, loading, error } = useSelector((state) => state.weather);
 
-  const handleSearch = () => {
+  const handleSearch = () => {//dispatch the fetchWeather action with city name when search button is clicked
     if (!city.trim()) return; // Prevent empty search
-    dispatch(fetchWeather(city.trim()));
+    dispatch(fetchWeather(city.trim()));//dispatch of thunk action so that redux cam handle the async flow which dispatches pendiong, thwn fulfilled or rejected actions based on the api response
   };
 
   const getWeatherIcon = () => {
-    if (!data) return clearIcon;
+    if (!data) return clearIcon;//default icon is shown in case of no data 
 
     switch (data.weather[0].main) {
       case "Clouds":
@@ -59,7 +60,7 @@ function Home() {
       </div>
 
       {loading && (
-        <div className="loading">
+        <div className="loading">{/* to show loading indicator when fetching data */}
           <p>Loading...</p>
         </div>
       )}

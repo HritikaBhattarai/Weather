@@ -8,7 +8,8 @@ import App from './App.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <Provider store={store}>
+    <Provider store={store}>{/*provide the Redux store to the React application to wrap the app so that usedispatch
+    and selectors hook can access the store easily*/}
       <App />
     </Provider>
   </StrictMode>
